@@ -9,7 +9,7 @@ export const site = {
 };
 
 export const contact = {
-  email: 'ferejbilal@gmail.com',
+  email: 'bstrngrfz@gmail.com',
   phone: '+251 983 301 090',
   github: 'https://github.com/strngcd',
   linkedin: 'https://www.linkedin.com/in/bilal-ferej-140305258',

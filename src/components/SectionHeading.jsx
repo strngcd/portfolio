@@ -1,13 +1,9 @@
 import styles from './SectionHeading.module.css';
 
-export default function SectionHeading({ id, index, label, title, children }) {
+export default function SectionHeading({ id, label, title, children, className = '' }) {
   return (
-    <div className={styles.heading}>
-      <p className={`eyebrow ${styles.label}`}>
-        <span className={styles.index}>{index}</span>
-        <span aria-hidden="true" className={styles.rule} />
-        {label}
-      </p>
+    <div className={`${styles.heading} ${className}`}>
+      <p className={`eyebrow ${styles.label}`}>{label}</p>
       <h2 id={id} className={styles.title}>
         {title}
       </h2>

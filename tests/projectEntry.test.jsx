@@ -7,10 +7,11 @@ const base = {
   name: 'Sample',
   tagline: 'Example app',
   summary: 'An example.',
+  deployment: '',
   tech: ['Node.js', 'React'],
   image: { src: 'x.jpg', width: 10, height: 5, alt: 'Sample screenshot showing the main screen' },
-  demoUrl: null,
-  repoUrl: null,
+  demoUrl: '',
+  repoUrl: '',
 };
 
 describe('ProjectEntry', () => {
@@ -34,6 +35,15 @@ describe('ProjectEntry', () => {
     );
     expect(screen.getByRole('link', { name: /Live demo of Sample/ })).toHaveAttribute('href', 'https://demo.example');
     expect(screen.getByRole('link', { name: /Source code for Sample/ })).toHaveAttribute('href', 'https://github.com/x/y');
+  });
+
+  test('shows the deployment line only once it is filled in', () => {
+    const { unmount } = renderWithRouter(<ProjectEntry project={base} index={0} />);
+    expect(screen.queryByText(/Used by/)).not.toBeInTheDocument();
+    unmount();
+
+    renderWithRouter(<ProjectEntry project={{ ...base, deployment: 'Used by 2 pharmacies' }} index={0} />);
+    expect(screen.getByText('Used by 2 pharmacies')).toBeInTheDocument();
   });
 
   test('lists technologies as an accessible list', () => {

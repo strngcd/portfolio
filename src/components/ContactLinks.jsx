@@ -1,6 +1,8 @@
-import { contact } from '../data/site';
+import { contact } from '../config/site';
 import { ArrowUpRight } from './Icons';
 import styles from './ContactLinks.module.css';
+
+const tidyUrl = (url) => url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 
 // Builds the list from whatever contact details exist; missing ones are skipped.
 export function getContactLinks(details = contact) {
@@ -15,16 +17,28 @@ export function getContactLinks(details = contact) {
       value: details.phone,
       href: `tel:${details.phone.replace(/\s/g, '')}`,
     },
-    details.github && {
-      label: 'GitHub',
-      value: details.github.replace(/^https?:\/\/(www\.)?/, ''),
-      href: details.github,
+    details.whatsapp && {
+      label: 'WhatsApp',
+      value: tidyUrl(details.whatsapp),
+      href: details.whatsapp,
+      external: true,
+    },
+    details.telegram && {
+      label: 'Telegram',
+      value: tidyUrl(details.telegram),
+      href: details.telegram,
       external: true,
     },
     details.linkedin && {
       label: 'LinkedIn',
-      value: details.linkedin.replace(/^https?:\/\/(www\.)?/, ''),
+      value: tidyUrl(details.linkedin),
       href: details.linkedin,
+      external: true,
+    },
+    details.github && {
+      label: 'GitHub',
+      value: tidyUrl(details.github),
+      href: details.github,
       external: true,
     },
     details.resume && {
@@ -49,8 +63,12 @@ export default function ContactLinks({ details = contact }) {
           >
             <span className={`eyebrow ${styles.label}`}>{link.label}</span>
             <span className={styles.value}>{link.value}</span>
-            {link.external && <span className="visually-hidden"> (opens in a new tab)</span>}
-            <ArrowUpRight size={18} className={styles.icon} />
+            {link.external && (
+              <>
+                <span className="visually-hidden"> (opens in a new tab)</span>
+                <ArrowUpRight size={16} className={styles.icon} />
+              </>
+            )}
           </a>
         </li>
       ))}

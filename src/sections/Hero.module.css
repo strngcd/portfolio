@@ -1,23 +1,21 @@
 .hero {
-  padding-top: clamp(4rem, 2rem + 9vw, 9rem);
+  padding-top: clamp(2.5rem, 1rem + 6vw, 6.5rem);
   padding-bottom: var(--section-gap);
 }
 
-/* Phones: the portrait sits above the intro at a modest size. Wide screens:
-   it moves beside the intro, and the facts row spans both columns. */
+/* Phones and tablets: a small portrait leads, then the intro and the facts.
+   Wide screens: intro on eight columns, portrait on the last three. */
 .layout {
-  display: grid;
-  gap: var(--space-7);
+  row-gap: var(--space-6);
 }
 
 .portrait {
   order: -1;
-  width: min(100%, 15rem);
-  margin: 0;
+  width: 6.5rem;
   aspect-ratio: 5 / 6;
   overflow: hidden;
-  /* The cutout has a transparent background, so a lime-tinted panel keeps
-     dark hair visible against the dark theme. */
+  /* The cutout has a transparent background; a flat lime-tinted panel keeps
+     dark hair visible in the dark theme. */
   background: color-mix(in srgb, var(--color-accent) 22%, var(--color-bg-raised));
   border: 1px solid var(--color-border);
   border-radius: var(--radius);
@@ -31,39 +29,31 @@
 }
 
 .eyebrow {
-  display: flex;
-  align-items: center;
-  gap: var(--space-3);
-  margin-bottom: var(--space-6);
-}
-
-.mark {
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: var(--color-accent);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-accent) 25%, transparent);
+  margin-bottom: var(--space-5);
 }
 
 .title {
+  max-width: 17ch;
   font-size: var(--text-hero);
   font-weight: 800;
-  letter-spacing: -0.045em;
-  max-width: 15ch;
+  line-height: var(--leading-tight);
+  letter-spacing: -0.042em;
 }
 
-/* A lime underline marks the key phrase; the text itself stays full-contrast. */
+/* A lime marker line under the key phrase; the text itself stays full-contrast. */
 .highlight {
-  background-image: linear-gradient(var(--color-accent), var(--color-accent));
-  background-repeat: no-repeat;
-  background-size: 100% 0.12em;
-  background-position: 0 92%;
+  text-decoration: underline;
+  text-decoration-color: var(--color-accent);
+  text-decoration-thickness: 0.11em;
+  text-underline-offset: 0.1em;
+  text-decoration-skip-ink: none;
 }
 
 .lede {
+  max-width: 36rem;
   margin-top: var(--space-6);
-  max-width: 38rem;
-  font-size: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  font-size: var(--text-md);
+  line-height: var(--leading-snug);
   color: var(--color-text-muted);
 }
 
@@ -76,39 +66,63 @@
 
 .facts {
   display: grid;
-  gap: var(--space-5);
-  margin: var(--space-2) 0 0;
-  padding-top: var(--space-6);
-  border-top: 1px solid var(--color-border);
+  gap: var(--space-4);
+  margin-top: var(--space-5);
+  padding-top: var(--space-5);
+  border-top: 1px solid var(--color-border-strong);
 }
 
 .facts dd {
-  margin: var(--space-2) 0 0;
-  font-size: var(--text-sm);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
   font-weight: 500;
 }
 
+/* Availability: the one place the lime dot carries meaning. */
+.dot {
+  flex-shrink: 0;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--color-accent);
+  outline: 1px solid var(--color-accent-text);
+  outline-offset: 0;
+}
+
 @media (min-width: 40rem) {
+  .portrait {
+    width: 8.5rem;
+  }
+
   .facts {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    column-gap: var(--grid-gap);
   }
 }
 
-@media (min-width: 60rem) {
-  .layout {
-    grid-template-columns: minmax(0, 1fr) minmax(16rem, 24rem);
-    column-gap: var(--space-8);
-    align-items: center;
+@media (min-width: 64rem) {
+  .intro {
+    grid-column: 1 / span 8;
+    align-self: center;
   }
 
   .portrait {
     order: 0;
+    grid-column: 10 / span 3;
     width: 100%;
+    align-self: center;
   }
 
   .facts {
     grid-column: 1 / -1;
-    margin-top: var(--space-6);
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    margin-top: var(--space-7);
+  }
+
+  .facts > div {
+    grid-column: span 4;
   }
 }
 

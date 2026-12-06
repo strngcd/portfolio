@@ -1,18 +1,27 @@
 .toggle {
   display: inline-grid;
   place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
+  width: 2.5rem;
+  height: 2.5rem;
   padding: 0;
   background: transparent;
-  border: 1px solid var(--color-border);
-  border-radius: 999px;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
   color: var(--color-text);
   cursor: pointer;
-  transition: border-color var(--duration) var(--ease), background-color var(--duration) var(--ease);
+  transition: background-color var(--duration) var(--ease);
 }
 
 .toggle:hover {
-  border-color: var(--color-border-strong);
   background: var(--color-hover);
+}
+
+/* The icon shows the theme you switch to; it follows <html data-theme>. */
+.moon,
+:global(:root[data-theme='light']) .sun {
+  display: none;
+}
+
+:global(:root[data-theme='light']) .moon {
+  display: block;
 }

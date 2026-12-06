@@ -1,0 +1,52 @@
+/* Brochure-style rows: number and title on the left, detail on the right. */
+.list {
+  list-style: none;
+  border-top: 1px solid var(--color-border-strong);
+}
+
+.row {
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  row-gap: var(--space-3);
+  padding-block: var(--space-6);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.number {
+  grid-column: 1;
+  padding-top: 0.3em;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.title {
+  grid-column: 2;
+  font-size: var(--text-lg);
+  letter-spacing: -0.02em;
+}
+
+.body {
+  grid-column: 2;
+  display: grid;
+  gap: var(--space-4);
+  max-width: 38rem;
+}
+
+@media (min-width: 64rem) {
+  .row {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    padding-block: var(--space-7);
+  }
+
+  .number {
+    grid-column: 1 / span 1;
+  }
+
+  .title {
+    grid-column: 2 / span 4;
+  }
+
+  .body {
+    grid-column: 7 / span 6;
+  }
+}

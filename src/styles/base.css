@@ -11,12 +11,6 @@ html {
   scroll-padding-top: calc(var(--header-height) + var(--space-5));
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-}
-
 body {
   margin: 0;
   min-height: 100vh;
@@ -30,17 +24,13 @@ body {
   overflow-x: hidden;
 }
 
-/* Theme changes fade instead of snapping, except for people who prefer less motion. */
+/* Switching theme fades colours instead of snapping. This is the only
+   transition longer than a hover, and it is skipped for reduced motion. */
 @media (prefers-reduced-motion: no-preference) {
-  body,
-  body * {
-    transition-property: background-color, border-color, color;
-    transition-duration: 0s;
-  }
-
   html.theme-transition body,
   html.theme-transition body * {
-    transition-duration: var(--duration-slow);
+    transition-property: background-color, border-color, color, text-decoration-color;
+    transition-duration: var(--duration-theme);
     transition-timing-function: var(--ease);
   }
 }
@@ -52,8 +42,8 @@ h4 {
   margin: 0;
   font-family: var(--font-display);
   font-weight: 700;
-  line-height: var(--leading-tight);
-  letter-spacing: -0.025em;
+  line-height: var(--leading-heading);
+  letter-spacing: -0.022em;
   text-wrap: balance;
 }
 
@@ -63,7 +53,11 @@ p {
 }
 
 ul,
-ol {
+ol,
+dl,
+dd,
+figure,
+blockquote {
   margin: 0;
   padding: 0;
 }
@@ -78,7 +72,10 @@ a {
   color: inherit;
 }
 
-button {
+button,
+input,
+select,
+textarea {
   font: inherit;
   color: inherit;
 }
@@ -99,6 +96,20 @@ button {
   max-width: calc(var(--container) + 2 * var(--gutter));
   margin-inline: auto;
   padding-inline: var(--gutter);
+}
+
+/* The layout grid: one column on small screens, twelve from 64rem. Components
+   place their children with grid-column inside their own media queries. */
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  column-gap: var(--grid-gap);
+}
+
+@media (min-width: 64rem) {
+  .grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
 }
 
 .visually-hidden {
@@ -131,20 +142,23 @@ button {
   transform: none;
 }
 
-/* Shared controls */
+/* Buttons: solid lime for the main action, outlined for the rest. */
 .button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--space-2);
-  min-height: 3rem;
+  min-height: 2.75rem;
   padding: 0 var(--space-5);
+  background: transparent;
   border: 1px solid var(--color-border-strong);
-  border-radius: 999px;
+  border-radius: var(--radius-sm);
   font-size: var(--text-sm);
   font-weight: 600;
+  line-height: 1.2;
   text-decoration: none;
   white-space: nowrap;
+  cursor: pointer;
   transition:
     background-color var(--duration) var(--ease),
     border-color var(--duration) var(--ease),
@@ -156,14 +170,6 @@ button {
   border-color: var(--color-text-muted);
 }
 
-.button svg {
-  transition: transform var(--duration) var(--ease);
-}
-
-.button:hover svg {
-  transform: translateX(3px);
-}
-
 .button-primary {
   background: var(--color-accent);
   border-color: var(--color-accent);
@@ -171,22 +177,33 @@ button {
 }
 
 .button-primary:hover {
-  background: color-mix(in srgb, var(--color-accent) 85%, var(--color-text));
-  border-color: transparent;
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
   color: var(--color-accent-contrast);
+}
+
+.button[aria-disabled='true'] {
+  cursor: progress;
+  opacity: 0.75;
 }
 
 .text-link {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
+  padding: 0;
+  background: none;
+  border: 0;
   color: var(--color-text);
   font-weight: 600;
   text-decoration: underline;
   text-decoration-color: var(--color-border-strong);
   text-decoration-thickness: 1px;
   text-underline-offset: 0.3em;
-  transition: text-decoration-color var(--duration) var(--ease), color var(--duration) var(--ease);
+  cursor: pointer;
+  transition:
+    text-decoration-color var(--duration) var(--ease),
+    color var(--duration) var(--ease);
 }
 
 .text-link:hover {
@@ -194,10 +211,15 @@ button {
   text-decoration-color: currentColor;
 }
 
+.text-link svg {
+  flex-shrink: 0;
+}
+
 .eyebrow {
   font-family: var(--font-mono);
   font-size: var(--text-xs);
   font-weight: 500;
+  line-height: 1.5;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--color-text-muted);
@@ -207,7 +229,6 @@ button {
   *,
   *::before,
   *::after {
-    animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
   }
 }

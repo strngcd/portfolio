@@ -3,6 +3,15 @@
   border-top: 1px solid var(--color-border);
 }
 
+/* Supporting sections (tech stack) take less room than the main ones. */
+.compact {
+  padding-block: calc(var(--section-gap) * 0.7);
+}
+
+.stack {
+  display: grid;
+}
+
 .footnote {
   margin-top: var(--space-8);
   padding-top: var(--space-5);

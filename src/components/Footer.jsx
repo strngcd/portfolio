@@ -1,4 +1,4 @@
-import { contact, site } from '../data/site';
+import { contact, site } from '../config/site';
 import { ArrowUp } from './Icons';
 import styles from './Footer.module.css';
 
@@ -8,11 +8,17 @@ export default function Footer() {
   return (
     <footer className={styles.footer}>
       <div className={`container ${styles.inner}`}>
-        <p className={styles.copy}>
+        {/* The page is prerendered at build time, so the year can differ from the visitor's clock. */}
+        <p className={styles.copy} suppressHydrationWarning>
           © {year} {site.name}
         </p>
 
         <ul className={styles.links}>
+          {contact.email && (
+            <li>
+              <a href={`mailto:${contact.email}`}>{contact.email}</a>
+            </li>
+          )}
           {contact.github && (
             <li>
               <a href={contact.github} target="_blank" rel="noreferrer">

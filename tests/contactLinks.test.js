@@ -2,7 +2,7 @@ import { getContactLinks } from '../src/components/ContactLinks';
 
 describe('getContactLinks', () => {
   test('skips details that are missing', () => {
-    const links = getContactLinks({ email: 'a@b.c', github: null, linkedin: null, resume: null });
+    const links = getContactLinks({ email: 'a@b.c', github: null, linkedin: null, whatsapp: '', telegram: '', resume: null });
     expect(links).toEqual([{ label: 'Email', value: 'a@b.c', href: 'mailto:a@b.c' }]);
   });
 
@@ -12,12 +12,18 @@ describe('getContactLinks', () => {
   });
 
   test('shows tidy URLs and marks external links', () => {
-    const [github, linkedin] = getContactLinks({
+    const [linkedin, github] = getContactLinks({
       github: 'https://github.com/someone',
       linkedin: 'https://www.linkedin.com/in/someone',
     });
     expect(github).toMatchObject({ value: 'github.com/someone', external: true });
     expect(linkedin).toMatchObject({ value: 'linkedin.com/in/someone', external: true });
+  });
+
+  test('adds WhatsApp and Telegram once they are filled in', () => {
+    const links = getContactLinks({ whatsapp: 'https://wa.me/251900000000', telegram: 'https://t.me/someone' });
+    expect(links.map((l) => l.label)).toEqual(['WhatsApp', 'Telegram']);
+    expect(links[0]).toMatchObject({ value: 'wa.me/251900000000', external: true });
   });
 
   test('adds a résumé download once a file is configured', () => {

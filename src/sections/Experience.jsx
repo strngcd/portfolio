@@ -7,7 +7,7 @@ export default function Experience() {
   return (
     <section className={styles.section} id="experience" aria-labelledby="experience-title">
       <div className="container">
-        <SectionHeading id="experience-title" index="03" label="Experience" title="Building challenges that test AI agents">
+        <SectionHeading id="experience-title" label="Experience" title="Building challenges that test AI agents">
           Writing machine-learning problems that are precise enough to grade automatically and hard
           enough to be worth solving.
         </SectionHeading>

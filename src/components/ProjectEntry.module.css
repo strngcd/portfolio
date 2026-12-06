@@ -1,6 +1,5 @@
 .entry {
-  display: grid;
-  gap: var(--space-6);
+  row-gap: var(--space-6);
   padding-block: var(--space-8);
   border-top: 1px solid var(--color-border);
 }
@@ -25,31 +24,31 @@
   gap: var(--space-4);
 }
 
-.number {
-  color: var(--color-accent-text);
-}
-
 .title {
-  font-size: var(--text-2xl);
+  font-size: var(--text-xl);
+  letter-spacing: -0.03em;
 }
 
 .title a {
-  text-decoration: none;
-  background-image: linear-gradient(var(--color-accent), var(--color-accent));
-  background-size: 0 2px;
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  transition: background-size var(--duration-slow) var(--ease);
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.15em;
+  transition: text-decoration-color var(--duration) var(--ease);
 }
 
 .title a:hover {
-  background-size: 100% 2px;
+  text-decoration-color: var(--color-accent-text);
 }
 
 .summary {
-  color: var(--color-text-muted);
-  font-size: var(--text-lg);
-  max-width: 34rem;
+  max-width: 36rem;
+  font-size: var(--text-md);
+  line-height: var(--leading-snug);
+}
+
+.deployment {
+  font-weight: 600;
 }
 
 .links {
@@ -60,15 +59,14 @@
   padding-top: var(--space-2);
 }
 
-/* Editorial row: roughly 55% image, 45% text, alternating sides. */
-@media (min-width: 60rem) {
-  .entry {
-    grid-template-columns: 11fr 9fr;
-    gap: var(--space-8);
-    align-items: center;
+/* Wide screens: screenshot on seven columns, text on five. */
+@media (min-width: 64rem) {
+  .media {
+    grid-column: 1 / span 7;
   }
 
-  .reverse .media {
-    order: 2;
+  .body {
+    grid-column: 8 / span 5;
+    align-self: center;
   }
 }

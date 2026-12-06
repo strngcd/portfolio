@@ -4,20 +4,20 @@ import Screenshot from './Screenshot';
 import TechList from './TechList';
 import styles from './ProjectEntry.module.css';
 
-export default function ProjectEntry({ project, index, reverse = false }) {
+export default function ProjectEntry({ project, index }) {
   const number = String(index + 1).padStart(2, '0');
   const caseStudyPath = project.caseStudy ? `/work/${project.slug}` : null;
   const headingId = `project-${project.slug}`;
 
   return (
-    <article className={`${styles.entry} ${reverse ? styles.reverse : ''}`} aria-labelledby={headingId}>
+    <article className={`grid ${styles.entry}`} aria-labelledby={headingId}>
       <div className={styles.media}>
         <Screenshot image={project.image} />
       </div>
 
       <div className={styles.body}>
         <p className={`eyebrow ${styles.meta}`}>
-          <span className={styles.number}>{number}</span>
+          <span>{number}</span>
           <span>{project.tagline}</span>
         </p>
 
@@ -26,6 +26,8 @@ export default function ProjectEntry({ project, index, reverse = false }) {
         </h3>
 
         <p className={styles.summary}>{project.summary}</p>
+
+        {project.deployment && <p className={styles.deployment}>{project.deployment}</p>}
 
         <TechList items={project.tech} label={`Technologies used in ${project.name}`} />
 

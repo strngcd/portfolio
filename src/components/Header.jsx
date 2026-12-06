@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { navItems, site } from '../data/site';
+import { navItems, site } from '../config/site';
 import { useActiveSection } from '../hooks/useActiveSection';
 import { Close, Menu } from './Icons';
 import ThemeToggle from './ThemeToggle';
@@ -67,6 +67,9 @@ export default function Header() {
 
         <div className={styles.actions}>
           <ThemeToggle />
+          <Link to={{ pathname: '/', hash: '#contact' }} className={`button button-primary ${styles.hire}`}>
+            Hire me
+          </Link>
           <button
             ref={menuButtonRef}
             type="button"

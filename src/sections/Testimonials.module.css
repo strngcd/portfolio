@@ -1,0 +1,42 @@
+.list {
+  list-style: none;
+  border-top: 1px solid var(--color-border-strong);
+}
+
+.item {
+  padding-block: var(--space-7);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.figure {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.quote {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 600;
+  line-height: var(--leading-snug);
+  letter-spacing: -0.015em;
+}
+
+.source {
+  display: grid;
+  gap: var(--space-1);
+  font-size: var(--text-sm);
+}
+
+.name {
+  font-weight: 600;
+}
+
+.role {
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 64rem) {
+  .figure {
+    grid-column: 2 / span 9;
+  }
+}

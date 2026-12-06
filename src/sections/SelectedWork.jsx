@@ -1,21 +1,21 @@
 import ProjectEntry from '../components/ProjectEntry';
 import SectionHeading from '../components/SectionHeading';
 import { ArrowUpRight } from '../components/Icons';
+import { contact } from '../config/site';
 import { projects } from '../data/projects';
-import { contact } from '../data/site';
 import styles from './Section.module.css';
 
 export default function SelectedWork() {
   return (
     <section className={styles.section} id="work" aria-labelledby="work-title">
       <div className="container">
-        <SectionHeading id="work-title" index="01" label="Selected work" title="Software built for real workflows">
-          Case studies of applications I have designed and built, with the reasoning behind them.
+        <SectionHeading id="work-title" label="Selected work" title="Software built for real workflows">
+          What I built, the problem it solves for the business, and how it works under the hood.
         </SectionHeading>
 
-        <div>
+        <div className={styles.stack}>
           {projects.map((project, index) => (
-            <ProjectEntry key={project.slug} project={project} index={index} reverse={index % 2 === 1} />
+            <ProjectEntry key={project.slug} project={project} index={index} />
           ))}
         </div>
 

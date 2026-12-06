@@ -6,17 +6,27 @@ describe('header navigation', () => {
   test('links each nav item to its homepage section', () => {
     renderApp('/');
     const nav = screen.getAllByRole('navigation', { name: 'Primary' })[0];
-    const hrefs = within(nav)
-      .getAllByRole('link')
-      .map((link) => link.getAttribute('href'));
-    expect(hrefs).toEqual(['/#work', '/#experience', '/#about', '/#contact']);
+    const links = within(nav).getAllByRole('link');
+    expect(links.map((link) => link.textContent)).toEqual(['Services', 'Work', 'Process', 'About', 'Contact']);
+    expect(links.map((link) => link.getAttribute('href'))).toEqual([
+      '/#services',
+      '/#work',
+      '/#process',
+      '/#about',
+      '/#contact',
+    ]);
   });
 
   test('every nav target exists on the homepage', () => {
     const { container } = renderApp('/');
-    ['work', 'experience', 'about', 'contact'].forEach((id) => {
+    ['services', 'work', 'process', 'about', 'contact'].forEach((id) => {
       expect(container.querySelector(`#${id}`)).not.toBeNull();
     });
+  });
+
+  test('has a "Hire me" button that goes to the contact section', () => {
+    renderApp('/work/medicare');
+    expect(screen.getByRole('link', { name: 'Hire me' })).toHaveAttribute('href', '/#contact');
   });
 
   test('wordmark links home with an accessible name', () => {

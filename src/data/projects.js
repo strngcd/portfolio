@@ -2,18 +2,22 @@ import medicareDashboard from '../assets/medicare/dashboard.jpg';
 import medicareInventory from '../assets/medicare/inventory.jpg';
 import medicareSales from '../assets/medicare/sales.jpg';
 
-// Projects shown in "Selected work", in display order. Content here is taken
-// from each project's own code and documentation; add a project by appending
-// an entry, and give it a `caseStudy` to get a page at /work/<slug>.
+// Projects shown in "Selected work", in display order. Add a project by copying
+// the draft template at the bottom of the list. An entry with `draft: true` is
+// never shown or built. Give a project a `caseStudy` to get a page at
+// /work/<slug>; the prerender step builds that page and adds it to the sitemap.
 //
-// `demoUrl` and `repoUrl` stay null until a public URL is confirmed.
-export const projects = [
+// Optional values left as '' or null are hidden.
+export const allProjects = [
   {
     slug: 'medicare',
     name: 'Medicare',
     tagline: 'Pharmacy management system',
+    // Written for business owners first; the technical detail lives in the case study.
     summary:
-      'A multi-branch pharmacy management application for inventory, medicine expiry tracking, purchasing, and day-to-day sales, built so the stock count is always explainable.',
+      'A multi-branch pharmacy system that keeps every branch’s stock accurate, blocks expired medicine from being sold, and shows the owner exactly why any number changed.',
+    // TODO(bilal): confirm deployment status, e.g. 'Used by 3 pharmacies in Ethiopia'. Hidden while empty.
+    deployment: '',
     tech: ['React', 'Node.js', 'Express', 'PostgreSQL', 'Jest'],
     image: {
       src: medicareDashboard,
@@ -21,9 +25,42 @@ export const projects = [
       height: 567,
       alt: 'Medicare dashboard showing monthly sales, transactions, items sold, and counts of low-stock, out-of-stock, and expiring products.',
     },
-    demoUrl: null,
+    // TODO(bilal): public demo URL ("Try the demo"). Hidden while empty.
+    demoUrl: '',
+    // TODO(bilal): 2-minute walkthrough video URL ("Watch 2-min walkthrough"). Hidden while empty.
+    videoUrl: '',
     repoUrl: 'https://github.com/strngcd/medicare-v1',
     caseStudy: {
+      glance: {
+        problem: 'Loose stock tracking lets expired medicine reach the counter and branches disagree on stock.',
+        solution: 'One system where every stock change is a recorded event, so any count can be traced.',
+        users: 'Pharmacy owners, pharmacists and cashiers, and administrators.',
+        // TODO(bilal): deployment status, e.g. 'In daily use at 2 branches since 2026'.
+        status: '',
+        role: 'Designed and built it: database, API, business rules, interface, and tests.',
+      },
+      business: [
+        {
+          title: 'No expired medicine reaches customers',
+          body: 'The till sells the batch that expires first, and expired batches are blocked from sale.',
+        },
+        {
+          title: 'Every branch sees the same, accurate stock',
+          body: 'Sales, deliveries, and transfers between branches all update one shared record.',
+        },
+        {
+          title: 'Every stock change can be traced',
+          body: 'Each movement is recorded with who made it, when, and which sale, delivery, or adjustment caused it.',
+        },
+        {
+          title: 'Staff only see what their role allows',
+          body: 'Cost and profit figures stay hidden from staff without financial access.',
+        },
+        {
+          title: 'Sales don’t double when the connection drops',
+          body: 'If the network fails mid-sale and the request is retried, the sale is recorded once.',
+        },
+      ],
       overview:
         'Medicare is an internal operations system for a pharmacy with more than one branch. It covers the medicine catalog and batches, branch inventory, purchasing and receiving, a point of sale, refunds and voids, transfers between branches, staff permissions, alerts, reports, and a full audit trail.',
       problem:
@@ -94,6 +131,8 @@ export const projects = [
         'Secret-like fields are stripped from audit records.',
         'API, service, transaction, and security tests with Jest and Supertest, run against a dedicated PostgreSQL test database. Client tests use React Testing Library.',
       ],
+      // Screens. An entry with `src: null` is a slot for a screenshot still to be
+      // added: it shows as a placeholder while site.showPlaceholders is true.
       gallery: [
         {
           src: medicareInventory,
@@ -109,12 +148,35 @@ export const projects = [
           alt: 'Medicare sales list with receipt numbers, dates, branch, staff, item counts, payment method, status, and totals.',
           caption: 'Sales history with filters. Receipt numbers are random codes, not sequential IDs.',
         },
+        // TODO(bilal): add these screenshots (import the file above, then fill in src, width, height, alt, caption).
+        { src: null, label: 'Point of sale' },
+        { src: null, label: 'Expiry alerts' },
+        { src: null, label: 'Reports' },
+        { src: null, label: 'Mobile view' },
       ],
       // Optional: list of strings, written by Bilal. The section is hidden while empty.
       lessons: [],
     },
   },
+
+  // Template for the next project. Copy it, fill it in, and remove `draft: true`.
+  {
+    draft: true,
+    slug: 'next-project',
+    name: 'Project name',
+    tagline: 'One-line description, e.g. Inventory system for a hardware store',
+    summary: 'What it does for the business, in one or two sentences a business owner would understand.',
+    deployment: '',
+    tech: [],
+    image: { src: '', width: 1200, height: 600, alt: 'Describe what the screenshot shows.' },
+    demoUrl: '',
+    videoUrl: '',
+    repoUrl: '',
+    caseStudy: null,
+  },
 ];
+
+export const projects = allProjects.filter((project) => !project.draft);
 
 export function getProject(slug) {
   return projects.find((project) => project.slug === slug);

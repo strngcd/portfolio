@@ -1,34 +1,34 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from '../components/Icons';
-import { site } from '../data/site';
+import { availability, site } from '../config/site';
 import portrait from '../assets/portrait.webp';
 import styles from './Hero.module.css';
 
 export default function Hero() {
   return (
     <section className={styles.hero} aria-labelledby="hero-title">
-      <div className={`container ${styles.layout}`}>
+      <div className={`container grid ${styles.layout}`}>
         <div className={styles.intro}>
           <p className={`eyebrow ${styles.eyebrow}`}>
-            <span className={styles.mark} aria-hidden="true" />
-            {site.role} · {site.location}
+            {site.role} · {site.country} · Working remotely worldwide
           </p>
 
           <h1 id="hero-title" className={styles.title}>
-            I build software that solves <span className={styles.highlight}>real problems.</span>
+            I build custom business systems that keep your{' '}
+            <span className={styles.highlight}>operations accurate.</span>
           </h1>
 
           <p className={styles.lede}>
-            From reliable backend systems to practical web applications and structured AI evaluation
-            challenges, I turn complex problems into clear, useful software.
+            Inventory, sales, multi-branch management, and internal tools for growing businesses, with
+            secure backends and tested code. Currently available for new projects.
           </p>
 
           <div className={styles.actions}>
-            <Link to={{ pathname: '/', hash: '#work' }} className="button button-primary">
-              Explore my work <ArrowRight size={16} />
+            <Link to={{ pathname: '/', hash: '#contact' }} className="button button-primary">
+              Start a project <ArrowRight size={16} />
             </Link>
-            <Link to={{ pathname: '/', hash: '#contact' }} className="button">
-              Get in touch
+            <Link to={{ pathname: '/', hash: '#work' }} className="button">
+              See my work
             </Link>
           </div>
         </div>
@@ -46,16 +46,19 @@ export default function Hero() {
 
         <dl className={styles.facts}>
           <div>
-            <dt className="eyebrow">Focus</dt>
-            <dd>Backend engineering &amp; system design</dd>
+            <dt className="eyebrow">Availability</dt>
+            <dd>
+              <span className={styles.dot} aria-hidden="true" />
+              {availability.status}
+            </dd>
           </div>
           <div>
-            <dt className="eyebrow">Currently</dt>
-            <dd>ML Challenge Creator, DataCurve</dd>
+            <dt className="eyebrow">Based in</dt>
+            <dd>{availability.base}</dd>
           </div>
           <div>
-            <dt className="eyebrow">Open to</dt>
-            <dd>Meaningful roles &amp; projects</dd>
+            <dt className="eyebrow">Specialty</dt>
+            <dd>{availability.specialty}</dd>
           </div>
         </dl>
       </div>

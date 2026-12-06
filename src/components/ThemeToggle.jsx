@@ -6,6 +6,8 @@ export default function ThemeToggle() {
   const { theme, toggleTheme } = useTheme();
   const next = theme === 'dark' ? 'light' : 'dark';
 
+  // Both icons are rendered and CSS shows the one for the active theme, so the
+  // icon is right from first paint, before JavaScript runs.
   return (
     <button
       type="button"
@@ -14,7 +16,8 @@ export default function ThemeToggle() {
       aria-label={`Switch to ${next} theme`}
       title={`Switch to ${next} theme`}
     >
-      {theme === 'dark' ? <Sun /> : <Moon />}
+      <Sun className={styles.sun} />
+      <Moon className={styles.moon} />
     </button>
   );
 }

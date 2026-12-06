@@ -19,7 +19,6 @@
   content: '';
   width: 1px;
   height: 0.9em;
-  margin-left: calc(-1 * var(--space-2));
-  margin-right: calc(-1 * var(--space-2));
+  margin-inline: calc(-1 * var(--space-2));
   background: var(--color-border-strong);
 }
